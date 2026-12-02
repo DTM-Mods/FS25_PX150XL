@@ -42,7 +42,7 @@ Working width: 15.2 m
 Working speed: 10 kph
 
 PX150 XL Windrower Pro Edition: a 15.2 m grain windrower header for the MacDon M1240.
-Cuts every crop the map lists for grain headers. Crops with a map swath are laid as swaths; rye and triticale get their own swaths coloured like their grain; other grain header crops are laid as a grain row. Pick up with the MacDon PW8.
+Cuts every crop the map lists for grain headers. Crops with a map swath are laid as swaths; rye and triticale get their own swaths colored like their grain; other grain header crops are laid as a grain row. Pick up with the MacDon PW8.
 Requires the MacDon Pack (DLC).
 ```
 

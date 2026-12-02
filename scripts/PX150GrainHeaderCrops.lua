@@ -1,6 +1,6 @@
 -- Let this header cut every crop the loaded map lists for grain headers.
--- Rye and triticale are laid as this mod's own grain-coloured swaths; if the map
--- has no free heap slot for them, as the map swath closest in colour instead.
+-- Rye and triticale are laid as this mod's own grain-colored swaths; if the map
+-- has no free heap slot for them, as the map swath closest in color instead.
 -- Other crops without a swath conversion on the map are laid as their own grain.
 -- The grain pickup header is taught to collect whatever is laid.
 PX150GrainHeaderCrops = {}
@@ -9,7 +9,7 @@ G.extraFruits = {}
 
 -- Fruit name -> this mod's swath fill type (fillTypes/px150Swaths.xml).
 G.OWN_SWATHS = {RYE="PX150_RYE_SWATH", TRITICALE="PX150_TRITICALE_SWATH"}
--- Average colour of the grain texture each crop uses in a trailer, and of the
+-- Average color of the grain texture each crop uses in a trailer, and of the
 -- base game swaths, measured from the game's fillPlanes textures.
 G.GRAIN_COLOURS = {RYE={139,129,102}, TRITICALE={168,127,69}}
 G.SWATH_COLOURS = {WHEAT_CUT={143,113,62}, BARLEY_CUT={145,109,54}, OAT_CUT={131,104,53},
@@ -48,7 +48,7 @@ local function canLay(fillTypeIndex)
     return fillTypeIndex ~= nil and g_densityMapHeightManager:getDensityMapHeightTypeByFillTypeIndex(fillTypeIndex) ~= nil
 end
 
--- The map swath (a COMBINE_MOWER target the map can lay) closest in colour to the grain.
+-- The map swath (a COMBINE_MOWER target the map can lay) closest in color to the grain.
 function G.closestMapSwath(grainColour)
     local best, bestDistance
     for _, converted in pairs(g_fruitTypeManager:getConverterDataByName("COMBINE_MOWER") or {}) do
@@ -68,7 +68,7 @@ end
 
 -- The game links wheat, barley, oat, canola and soybean to their swaths in the crop
 -- files (windrow cutFillType + windrowCutFactor). Rye and triticale have no such link,
--- so they were laid at straw volume and the PW8 counted every swath litre as grain:
+-- so they were laid at straw volume and the PW8 counted every swath liter as grain:
 -- about 4x the grain and the straw. Measure what the game does for a linked crop and
 -- set the swath crop to the same, scaled by its grain yield against that crop.
 -- This also gives them the same pickup bonus as the linked crop.
@@ -179,8 +179,8 @@ function G.resolveDrops()
                     Logging.warning("PX150XL: could not measure swath amounts for %s; left unchanged", name)
                 end
             elseif g_fruitTypeManager.getFruitTypeAreaLiters ~= nil then
-                -- Laid as its own grain: the mower drops windrow litres, but the pickup
-                -- counts every litre as grain. Scale the drop down to the grain amount.
+                -- Laid as its own grain: the mower drops windrow liters, but the pickup
+                -- counts every liter as grain. Scale the drop down to the grain amount.
                 local laid = g_fruitTypeManager:getFruitTypeAreaLiters(fruitTypeIndex, G.TEST_AREA, true)
                 local grain = g_fruitTypeManager:getFruitTypeAreaLiters(fruitTypeIndex, G.TEST_AREA, false)
                 if positive(laid) and positive(grain) and grain < laid then

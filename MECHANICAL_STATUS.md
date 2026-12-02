@@ -39,7 +39,7 @@ Standing preview preference: open comparisons in VS Code automatically. When usi
 
 ## 2.1.2.0 crossbar integrated
 2026-10-28 (Claude): User approved previews/crossbar_v1 and asked to add the bar. Runtime px150xlWindrower.i3d/.shapes now = crossbar_integrated_unoptimized.i3d converted with Blender exporter util/i3dConverter.exe (no GE GUI driving); build kept in source/integration/crossbar_build_v2/. Hierarchy diff vs 2.1.1.0 by index path: only new node 0|8 PX150XL_square_steel_crossbar (PX150XL_bracket_black, 0 1.24 -1.24) and PropaineX rear brand moved 0.65 1.23 -1.322 -> 0.65 1.24 -1.323; all i3dMappings unaffected. Pre-crossbar backup: source/integration/v2_1_1_before_crossbar/. modDesc 2.1.2.0 (changelog: crossbar + 2.95 t mass). GIANTS TestRunner PASS, 0 warnings: source/validation/testrunner/testResult_FS25_PX150XL_2_1_2_0_PASS.xml. NOT zipped (waiting for user). Not yet seen in game.
-Next: user wants END CAPS in MacDon colour to match. End caps are part of headerHD50F_vis, single material headerHD50F_JOHNDEERE_GREEN1_mat (graphite 0.016 0.018 0.02) shared with the frame, so caps need their faces split onto a new material (mesh rebuild). MacDon colour source still to choose (probe mod read of M1240 vs user screenshot). Preview first.
+Next: user wants END CAPS in MacDon color to match. End caps are part of headerHD50F_vis, single material headerHD50F_JOHNDEERE_GREEN1_mat (graphite 0.016 0.018 0.02) shared with the frame, so caps need their faces split onto a new material (mesh rebuild). MacDon color source still to choose (probe mod read of M1240 vs user screenshot). Preview first.
 
 2026-10-28 (Claude): 2.1.2.0 zipped by package_local.py (7 files, 12,057,341 bytes, SHA-256 419318D1F52DBAD5178E079066B15F0ED9F0E4E0B1DBCF64D201F0EE9648ED20) to Local_testing and, on user's say-so, mods\FS25_PX150XL.zip (replaced our 2.1.0.0; hash identical). No server upload (user named local destinations only).
 
@@ -106,7 +106,7 @@ User requested build and ZIP to local testing only. Integrated explicit game Veh
 ## 2.6.0.0 grain header crops on any map (2026-11-03, Claude, source only, UNTESTED in game)
 - scripts/PX150GrainHeaderCrops.lua reads the loaded map's GRAINHEADER crops. Crops the map has no swath for are laid as their own grain (this header only; COMBINE_MOWER untouched) when the map has a ground type for that grain. PICKUPHEADER_GRAIN gets grain -> same grain so the PW8 picks those rows up (it can then also pick up dumped piles of those grains).
 - source/validation/test_grain_header_crops.py PASS; other tests PASS. Not zipped.
-- In-game checks: rye/triticale on NF Marsch cut and laid, PW8 pickup, litres, AI, log clean.
+- In-game checks: rye/triticale on NF Marsch cut and laid, PW8 pickup, liters, AI, log clean.
 
 2026-11-03 (Claude): User: 10% yield bonus on alfalfa and clover only. scripts/PX150YieldBonus.lua now copies + multiplies by 1.10 only converter records whose fruit name (g_fruitTypeManager:getFruitTypeByIndex(i).name) is ALFALFA or CLOVER; all other records stay the shared map records, unchanged. Alfalfa/clover only reach this header where the map adds them to COMBINE_MOWER (NF Marsch yes, Montana 4X and base no). modDesc 2.7.5.0 (en/de changelog), README updated. source/validation/test_yield_bonus.py rewritten for alfalfa/clover-only: PASS. test_grain_header_crops.py FAILS before and after (stale since 2.7.4.0: its stubs lack FillTypeManager). TestRunner not run (needs user OK). Source only, NOT zipped, UNTESTED in game.
 

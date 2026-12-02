@@ -20,5 +20,5 @@ Current active task: improve the shop/store picture. Do not include this structu
 ## Done
 2026-10-28 (Claude): Crossbar integrated into runtime as 2.1.2.0 (see MECHANICAL_STATUS.md).
 
-## End caps in MacDon colour
-2026-10-28 (Claude): **DEFERRED: user said not to worry about the colour right now.** Wanted: end caps painted MacDon colour to match. Caps share headerHD50F_vis material with the frame, so faces must be split onto a new material. Colour source not chosen (probe mod read of M1240 or user screenshot). Preview before/after first.
+## End caps in MacDon color
+2026-10-28 (Claude): **DEFERRED: user said not to worry about the color right now.** Wanted: end caps painted MacDon color to match. Caps share headerHD50F_vis material with the frame, so faces must be split onto a new material. Color source not chosen (probe mod read of M1240 or user screenshot). Preview before/after first.

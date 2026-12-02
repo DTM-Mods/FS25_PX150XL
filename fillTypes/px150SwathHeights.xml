@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!-- Ground heap settings copied from the base WHEAT_CUT swath. A map with no free slot skips these;
-     PX150GrainHeaderCrops then lays the closest-coloured map swath instead. -->
+     PX150GrainHeaderCrops then lays the closest-colored map swath instead. -->
 <map>
     <densityMapHeightTypes>
         <densityMapHeightType fillTypeName="PX150_RYE_SWATH" maxSurfaceAngle="35" fillToGroundScale="6.0" allowsSmoothing="false">

@@ -23,7 +23,7 @@ function C:onLoad()
 end
 
 -- Bounded two-variable Newton fit with backtracking. The callback returns
--- front-height error and minimum socket-clearance error, both in metres.
+-- front-height error and minimum socket-clearance error, both in meters.
 function C.solvePose(alpha, angle, evaluate)
     for _=1,20 do
         local f,g = evaluate(alpha,angle)
