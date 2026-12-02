@@ -27,11 +27,11 @@ STRAW = 3.68              -- windrow liters per m2 of every crop
 local names = {"WHEAT", "RYE", "TRITICALE", "SORGHUM", "SUNFLOWER", "SPELT", "CANOLA", "NOFILL", "BARLEY", "ALFALFA"}
 grainL = {0.89, 0.96, 0.95, 0.82, 1.2, 0.8, 0.6, 0.7, 0.88, 0.5}
 local fillNames = {[1001]="WHEAT_CUT", [1007]="CANOLA_CUT", [1009]="BARLEY_CUT", [1010]="ALFALFA_WINDROW",
-    [1011]="OAT_CUT", [2002]="PX150_RYE_SWATH", [2003]="PX150_TRITICALE_SWATH"}
+    [1011]="OAT_CUT", [1012]="WHEAT_LONG_SWATH", [2002]="PX150_RYE_SWATH", [2003]="PX150_TRITICALE_SWATH"}
 for i, n in ipairs(names) do fillNames[100 + i] = n end
 
 -- opts: layable = set of fill types the map has heaps for; mower = COMBINE_MOWER data; noMeasure = no measuring
--- functions; noPickup = no PW8 converter; linkWheat = WHEAT names WHEAT_CUT.
+-- functions; noPickup = no PW8 converter; linkWheat = WHEAT names a swath (wheatSwath, default WHEAT_CUT).
 function makeWorld(opts)
     opts = opts or {}
     descs = {}
@@ -39,7 +39,7 @@ function makeWorld(opts)
         descs[i] = {index=i, name=n, minHarvestingGrowthState=4 + i, maxHarvestingGrowthState=10 + i,
             literPerSqm=grainL[i]}
     end
-    if opts.linkWheat ~= false then descs[1].windrowCutFillType = {index=1001} end
+    if opts.linkWheat ~= false then descs[1].windrowCutFillType = {index=opts.wheatSwath or 1001} end
     descs[1].windrowFillType = {index=200}     -- wheat leaves straw; sorghum doesn't
     descs[7].windrowCutFillType = {index=1007}
     mowerData = opts.mower or {[1]={fillTypeIndex=1001, conversionFactor=1.2}, [7]={fillTypeIndex=1007, conversionFactor=1},
@@ -250,6 +250,13 @@ check(G.drops[2] == 1009 and approx(G.headerFactors[2], 0.9 * grainL[2] / grainL
 makeWorld({linkWheat=false})
 G.resolveDrops()
 check(approx(G.headerFactors[2], 1.2 * grainL[2] / grainL[1]), "CROP-041 without WHEAT's link the reference is WHEAT_CUT")
+-- WHEAT names a swath other than the fill type called WHEAT_CUT (here converted from sorghum, factor 5): WHEAT's own
+-- link is the reference, so rye is matched to wheat, not to sorghum
+makeWorld({wheatSwath=1012, mower={[1]={fillTypeIndex=1012, conversionFactor=1.2},
+    [4]={fillTypeIndex=1001, conversionFactor=5}, [7]={fillTypeIndex=1007, conversionFactor=1}}})
+G.resolveDrops()
+check(G.drops[2] == 2002 and approx(G.headerFactors[2], 1.2 * grainL[2] / grainL[1]),
+    "CROP-041 for the mod's swaths the reference is WHEAT's windrow fill type before the fill type WHEAT_CUT")
 
 ------------------------------------------------------------------------------------------------ can't measure
 makeWorld({noMeasure=true})

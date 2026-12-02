@@ -46,9 +46,10 @@ types and four small specializations.
   texts of the vehicle XML; the author field is the only place.
 
 ## Docs
-- **MOD-300** The figures in README.md match the mod: 15.2 m working width (STORE-040), 2.45 t (VEH-030), 25% more
+- **MOD-300** These figures in README.md match the mod: 15.2 m working width (STORE-040), 2.45 t (VEH-030), 25% more
   yield on alfalfa, clover and field grass (YIELD-010), lowered at 0.30 m (VEH-110), the color option at $250 with
-  MacDon Red as the default (CFG-010, CFG-020).
+  MacDon Red as the default (CFG-010, CFG-020). The README's claim of 25% also on crops whose combine leaves no
+  straw is out of date: since 2.9.1.0 the mod gives those 10% (YIELD-011, MOD-310).
 - **MOD-310** The newest PATCH_NOTES.md entry matches the yield bonus: 10% on crops whose combine leaves no straw,
   25% on alfalfa, clover and field grass (YIELD-010, YIELD-011).
 

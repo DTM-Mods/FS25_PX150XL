@@ -20,7 +20,7 @@ component that hitches to the MacDon M1240 windrower, cuts with the game's mower
   bottom arm nodes.
 - **VEH-110** Lowered, the joint sits 0.30 m above the ground with a lower rotation offset of 10 degrees; raised,
   2.2 m with an upper rotation offset of 5 degrees; the lowered joint has no rotation limit (`lowerRotLimitScale`
-  `0 0 0`). After attaching, the lowered values are fitted once (CLEAR-020).
+  `0 0 0`). After attaching, the lowered values are fitted once (CLEAR-030).
 - **VEH-120** One ground reference node (`cutGroundReference`, threshold 0.6) tells the game when the header touches
   the ground; the mower work area uses it.
 
@@ -48,7 +48,12 @@ component that hitches to the MacDon M1240 windrower, cuts with the game's mower
 - **VEH-310** While turned on, the reel turns at rotation speed 250, and the belts scroll (center belt 1.296, main
   belts 1.080).
 - **VEH-320** While turned on, the knife bar runs the looping `knifeAnimation` at speed scale 8, moving the knives
-  0.030 m to each side.
+  0.030 m to each side. The four canola knives (the canola extension's side knives) move with it, 0.085 m out and
+  back; the two right ones start their return stroke at 0.058 m, as in the base game's HD50F.
+- **VEH-330** The reel's linkage follows it: the reel arm's two hydraulic cylinders (`reelArmHydraulic01`, `02`)
+  follow the arm and extend their pistons, the reel position slide carries `reelArmMovePart01` and `02`, and the six
+  tine bars (`spikes01Part` to `spikes06Part`) turn with the reel while their tines (`spikes01` to `spikes06`) stay
+  aimed at their reference points.
 
 ## Turning on
 - **VEH-400** The header is turned on and off by itself with the key `IMPLEMENT_EXTRA` (not with the windrower), the

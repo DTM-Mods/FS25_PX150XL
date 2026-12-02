@@ -18,8 +18,8 @@ choice and every player in multiplayer sees the same.
   two end-cap stickers, the square steel crossbar and the mounting bracket's hitch plates, arms, caps, cheeks, floors
   and posts (17 shapes in all).
 - **CFG-110** The hitch pin and its head, the two mount bolts and the two keeper clips use the steel material
-  `PX150XL_fixed_steel_pins` (color `0.55 0.55 0.56`), and the model lettering uses `PX150XL_lettering_white`; no
-  other shape uses the configurable material.
+  `PX150XL_fixed_steel_pins` (color `0.55 0.55 0.56`), and the model lettering on both sides and the rear brand
+  lettering use `PX150XL_lettering_white`; no other shape uses the configurable material.
 - **CFG-120** Choosing a color in the shop repaints the stickers and the bracket and nothing else (frame, black
   stripes, lettering, reel discs and pins keep their finish), and the choice is still there after saving and
   loading. [manual]

@@ -24,7 +24,8 @@ above the ground, and sends the result to every client.
 
 ## When the fit runs
 - **CLEAR-030** Only the server fits, and only once per attachment. Once the native attach has finished it counts
-  the update time, and it fits in the first update after 750 ms in which the windrower's speed is 1 or less. While
+  the update time, and it fits in the first update in which at least 750 ms are counted and the windrower's speed
+  is 1 or less (the time keeps counting while the windrower moves). While
   the attach is still in progress, or the header is not one of the windrower's implements, it waits.
 - **CLEAR-031** A successful fit is applied on the server (CLEAR-050), sent to every client (CLEAR-060), and logged
   with the kept front height, the 0.050 m rear target and the new lowered distance and rotation offset.
@@ -45,7 +46,12 @@ above the ground, and sends the result to every client.
   joint's root, or rotation nodes outside it, give no fit.
 - **CLEAR-043** The solver is a bounded Newton fit: the lift stays from 0 to 1 and the angle from -45 to 45
   degrees, each step at most 0.2, at most 20 steps; it stops at errors under 1 mm and gives no fit when the
-  equations are singular, a step can't improve the result, or 20 steps don't reach it.
+  equations are singular, a step can't improve the result, or 20 steps don't reach it. Its slope probe never
+  samples a lift above 1: above 0.999 it probes downward.
+- **CLEAR-044** The temporary chain is posed the way the windrower lowers: its rotation node and its second rotation
+  node, when it has them, turn from their raised to their lowered rotation by the lift, and the joint turns about
+  its z axis by the header's pitch (from the header's raised rotation offset to the trial angle, by the lift) less
+  the windrower joint's own rotation offset (from raised to lowered, by the lift).
 
 ## Applying a pose
 - **CLEAR-050** A pose is applied only while the header hangs on the same windrower and attacher joint as the
@@ -65,7 +71,8 @@ above the ground, and sends the result to every client.
 - **CLEAR-071** When the joining client already has the same attachment, it takes the counter and applies the fitted
   pose at once.
 - **CLEAR-072** When the attachment isn't rebuilt yet on the joining client, the stream waits: the next matching
-  attachment start uses its counter and pose once, and a different attachment discards it. Live fit events are never
+  attachment start (same windrower, input joint and attacher joint) uses its counter and pose once, and a different
+  attachment discards it. Live fit events are never
   kept for later.
 
 ## In the game

@@ -373,7 +373,7 @@ def test_configs():
           "CFG-110 the steel color is 0.55 0.55 0.56")
     check(sorted(by_mat.get("PX150XL_lettering_white", [])) == ["PX150XL left model", "PX150XL right model",
                                                                "PropaineX rear brand"],
-          "CFG-110 the model lettering uses PX150XL_lettering_white")
+          "CFG-110 the model lettering on both sides and the rear brand lettering use PX150XL_lettering_white")
 
 
 # ------------------------------------------------------------------------------------------------------ VEH
@@ -512,6 +512,47 @@ def test_reel():
     check([(p.get("startTrans"), p.get("endTrans")) for p in knives] == [("-0.030 0 0", "0.030 0 0"),
                                                                          ("0.030 0 0", "-0.030 0 0")],
           "VEH-320 the knives move 0.030 m to each side")
+    canola = [(p.get("node"), p.get("startTime"), p.get("endTime"), p.get("startTrans"), p.get("endTrans"))
+              for p in ka.findall("part") if p.get("node").startswith("canolaKnifes")]
+    check(canola == [("canolaKnifesLeft01", "0.0", "0.5", "0 0 0", "0 0 -0.085"),
+                     ("canolaKnifesLeft01", "0.5", "1.0", "0 0 -0.085", "0 0 0"),
+                     ("canolaKnifesLeft02", "0.0", "0.5", "0 0 0", "0 0 0.085"),
+                     ("canolaKnifesLeft02", "0.5", "1.0", "0 0 0.085", "0 0 0"),
+                     ("canolaKnifesRight01", "0.0", "0.5", "0 0 0", "0 0 -0.085"),
+                     ("canolaKnifesRight01", "0.5", "1.0", "0 0 -0.058", "0 0 0"),
+                     ("canolaKnifesRight02", "0.0", "0.5", "0 0 0", "0 0 0.085"),
+                     ("canolaKnifesRight02", "0.5", "1.0", "0 0 0.058", "0 0 0")],
+          "VEH-320 the four canola knives move 0.085 m out and back (right ones return from 0.058 m)")
+    check(len(ka.findall("part")) == len(knives) + len(canola), "VEH-320 the knife animation moves only the knives")
+
+
+def test_reel_linkage():
+    tools = {t.get("node"): t for t in VEH.findall("cylindered/movingTools/movingTool")}
+    deps = {n: [d.get("node") for d in t.findall("dependentPart")] for n, t in tools.items()}
+    check(deps == {"reelArm": ["reelArmHydraulic01", "reelArmHydraulic02"], "reelArmMove": ["reelArmMovePart01"],
+                   "reelPart": ["spikes%02dPart" % i for i in range(1, 7)]},
+          "VEH-330 the reel arm carries its cylinders, the slide its linkage, the reel its six tine bars")
+    parts = {p.get("node"): p for p in VEH.findall("cylindered/movingParts/movingPart")}
+    for i in (1, 2):
+        p = parts.get("reelArmHydraulic%02d" % i)
+        check(p is not None and p.get("referencePoint") == p.get("referenceFrame") == "reelArmHydraulic%02dRef" % i
+              and [t.get("node") for t in p.findall("translatingPart")] == ["reelArmHydraulic%02dPunch" % i],
+              "VEH-330 hydraulic cylinder %d follows the reel arm and extends its piston" % i)
+    for i in range(1, 7):
+        bar, tine = parts.get("spikes%02dPart" % i), parts.get("spikes%02d" % i)
+        check(bar is not None and bar.get("referencePoint") == "spikes%02dRef" % i
+              and bar.get("localReferencePoint") == "spikes%02d" % i
+              and bar.get("referenceFrame") == "spikes%02dPartRefFrame" % i
+              and [d.get("node") for d in bar.findall("dependentPart")] == ["spikes%02d" % i],
+              "VEH-330 tine bar %d turns with the reel and carries its tines" % i)
+        check(tine is not None and tine.get("referencePoint") == "spikes%02dRef" % i
+              and tine.get("referenceFrame") == "spikes%02dRefFrame" % i,
+              "VEH-330 tines %d stay aimed at their reference point" % i)
+    m1, m2 = parts.get("reelArmMovePart01"), parts.get("reelArmMovePart02")
+    check(m1 is not None and m2 is not None and m1.get("referencePoint") == m2.get("referencePoint") == "reelArmMovePart02Ref"
+          and [d.get("node") for d in m1.findall("dependentPart")] == ["reelArmMovePart02"],
+          "VEH-330 the reel position slide carries reelArmMovePart01 and 02")
+    check(len(parts) == 16, "VEH-330 16 moving parts in all (%d)" % len(parts))
 
 
 def test_turn_on_ai_wear():
@@ -615,7 +656,8 @@ def test_swaths():
         check(len(e.findall("effectMeshes/effectMesh")) == meshes, "SWATH-060 %s has %d meshes"
               % (e.get("effectType"), meshes))
         mats = e.findall("effectMaterials/effectMaterial")
-        check(len(mats) == 1 and mats[0].get("fillTypes") == "PX150_RYE_SWATH PX150_TRITICALE_SWATH",
+        check(len(mats) == 1 and mats[0].get("fillTypes") == "PX150_RYE_SWATH PX150_TRITICALE_SWATH"
+              and mats[0].get("node") == "0|1|0",
               "SWATH-060 %s straw material for both swaths" % e.get("effectType"))
 
 

@@ -52,6 +52,10 @@ check(fa ~= nil and approx(fa, .95, .001) and approx(fr, .7, .001), "CLEAR-043 a
 check(inBounds and maxJump <= .2 + .0011, "CLEAR-043 steps of at most 0.2, lift 0..1, angle -45..45 degrees")
 check(C.solvePose(.5, 0, function(a, r) return a - .5, r - 1.2 end) == nil, "CLEAR-043 an angle above 45 degrees: no fit")
 check(C.solvePose(.2, .1, function(a, r) return a - .2, r - .1 end) == .2, "CLEAR-043 stops at once when already fitted")
+-- Starting at full lift, the slope probe steps down: no lift above 1 is ever sampled.
+local above = false
+local ta = C.solvePose(1, 0, function(a, r) if a > 1 then above = true end; return a - .9, r end)
+check(ta ~= nil and approx(ta, .9, .001) and not above, "CLEAR-043 a fit from full lift never samples a lift above 1")
 -- Convergence that needs many steps: a cubic converges slowly (2/3 per step). With k = 3e8 the solver needs 18
 -- steps, with k = 5e8 it would need 32: the second must give no fit, because the solver stops after 20.
 local function cubic(k) return function(a, r) return k * (a - .5) ^ 3, r end end
@@ -147,7 +151,8 @@ for _, ground in ipairs({0, .2}) do
         local alpha = (distance - 1.5) / (.1 - 1.5)
         local baseAlpha = (.30 - 1.5) / (.1 - 1.5)
         local frontBefore = pointHeight(baseAlpha, math.rad(10), 0, 0, .395944)
-        check(approx(front, frontBefore, 1e-6), "CLEAR-040 the reference front is the height at 0.30 m and 10 degrees")
+        check(approx(front, frontBefore, 1e-6),
+            "CLEAR-040 CLEAR-044 the reference front is the height at 0.30 m and 10 degrees, posed like the windrower")
         check(approx(pointHeight(alpha, angle, 0, 0, .395944), frontBefore, .002),
             "CLEAR-040 the cutterbar front keeps its height within 2 mm")
         check(approx(lowestSocket(alpha, angle), .05, .002), "CLEAR-040 the lowest rear socket is 5 cm above the terrain")
@@ -161,6 +166,17 @@ for _, ground in ipairs({0, .2}) do
     check(created > 0 and not leaked, "CLEAR-042 the temporary copies are made and deleted")
 end
 terrainHeight = 0
+
+-- covers CLEAR-044: a windrower that lowers with its second rotation node is posed the same way
+do
+    newScene()
+    local d1, r1 = C.calibrate(newFit())
+    newScene()
+    local d2, r2 = C.calibrate(newFit({rotationNode="nil", rotationNode2=11, upperRotation2={0,0,0},
+        lowerRotation2={1,0,0}}))
+    check(d1 ~= nil and d2 ~= nil and approx(d1, d2, 1e-9) and approx(r1, r2, 1e-9),
+        "CLEAR-044 the second rotation node turns from its raised to its lowered rotation by the lift")
+end
 
 local function noFit(descOverrides, inputOverrides, msg)
     newScene()
@@ -328,6 +344,23 @@ check(nf.input.lowerDistanceToGround == .3 and #broadcasts == 2, "CLEAR-032 no f
 local n = fits
 C.onUpdate(nf, 800)
 check(fits == n, "CLEAR-032 no fit: no retry until the next attachment")
+-- the fit runs as soon as 750 ms are counted, not only after more
+C.calibrate = function(self) fits = fits + 1; return .5, .24, .15 end
+local edge = header(); edge.isServer = true; attach(edge, a, 1)
+speed = 0
+local f0 = fits
+C.onUpdate(edge, 749)
+check(fits == f0 and not edge.px150Clearance.done, "CLEAR-030 749 ms counted: no fit yet")
+C.onUpdate(edge, 1)
+check(fits == f0 + 1 and edge.px150Clearance.done, "CLEAR-030 the fit runs once 750 ms are counted")
+-- time counted while the windrower moves still counts
+local moving = header(); moving.isServer = true; attach(moving, a, 1)
+speed = 3
+C.onUpdate(moving, 900)
+speed = 0
+local f1 = fits
+C.onUpdate(moving, 1)
+check(fits == f1 + 1, "CLEAR-030 time counted while the windrower moves counts toward the 750 ms")
 C.calibrate = realCalibrate
 
 ------------------------------------------------------------------------------------------------ the fit event
@@ -414,6 +447,15 @@ C.onWriteStream(src, 1, client); C.onReadStream(mismatch, 1, server)
 attach(mismatch, b, 1)
 check(mismatch.input.lowerDistanceToGround == .3 and mismatch.px150ClearancePending == nil,
     "CLEAR-072 a different attachment discards the waiting pose")
+-- covers CLEAR-072: the same windrower on another attacher joint or input joint is a different attachment
+for _, case in ipairs({{2, 1, "attacher joint"}, {1, 2, "input joint"}}) do
+    local other = header()
+    C.onWriteStream(src, 1, client); C.onReadStream(other, 1, server)
+    attach(other, a, case[1], case[2])
+    check(#buffer == 0 and other.input.lowerDistanceToGround == .3 and other.px150ClearancePending == nil
+        and other.px150Clearance.distance == nil and other.px150ClearanceGeneration == src.px150ClearanceGeneration + 1,
+        "CLEAR-072 another " .. case[3] .. " on the same windrower discards the waiting pose and counts up")
+end
 local stale = header()
 C.onWriteStream(src, 1, client); C.onReadStream(stale, 1, server)
 detach(stale)
