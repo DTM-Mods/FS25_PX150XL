@@ -49,7 +49,9 @@ component that hitches to the MacDon M1240 windrower, cuts with the game's mower
   belts 1.080).
 - **VEH-320** While turned on, the knife bar runs the looping `knifeAnimation` at speed scale 8, moving the knives
   0.030 m to each side. The four canola knives (the canola extension's side knives) move with it, 0.085 m out and
-  back; the two right ones start their return stroke at 0.058 m, as in the base game's HD50F.
+  back with no jump. The two right ones' return parts list a start of 0.058 m, copied from the base game's HD50F;
+  the game skips that value, because the animation is a keyframe animation (`isKeyframe`) and a part's start key is
+  only read when the curve doesn't already end at that time (the outward part already put 0.085 m at 0.5).
 - **VEH-330** The reel's linkage follows it: the reel arm's two hydraulic cylinders (`reelArmHydraulic01`, `02`)
   follow the arm and extend their pistons, the reel position slide carries `reelArmMovePart01` and `02`, and the six
   tine bars (`spikes01Part` to `spikes06Part`) turn with the reel while their tines (`spikes01` to `spikes06`) stay

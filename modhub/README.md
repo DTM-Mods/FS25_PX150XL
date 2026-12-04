@@ -11,7 +11,7 @@ What to enter in the GIANTS ModHub upload form for this mod. Each text box below
 | Title English | PX150 XL Windrower Pro Edition |
 | Title German | PX150 XL Schwadschneidwerk Pro Edition |
 | Title French | PX150 XL Coupe andaineuse Pro Edition |
-| Version | `2` `8` `2` `1` |
+| Version | `2` `9` `1` `1` |
 | Author | DTM Mods, PropaineX |
 | Manufacturer | MacDon |
 | Category 1 | Combine Harvesting > Special Headers |
@@ -78,6 +78,6 @@ Upload the 4 images in [`screenshots/`](screenshots/) (1600x900, unedited in-gam
 
 ## Before uploading
 
-- Brand: the store item uses the mod's own brand "PropaineX" (`brand_propainex.dds`), and the model is the base-game John Deere HD50F header, edited and relettered PX150XL. ModHub only accepts brands GIANTS has licensed, so a made-up brand will most likely be rejected; decide on John Deere (the model it is built from) or Lizard, and whether the PropaineX lettering on the model can stay.
-- The zip ships copies of base-game files the mod never loads (the model reads them from the game's `$data`): `headerHD50F.xml`, `headerHD50F.i3d` and `.i3d.shapes`, `store_headerHD50F.dds`, the eight `headerHD50F*.dds` and `beltXArray.dds` in the root, and all of `textures/johnDeere/`. ModHub does not accept redistributed game files; leave them out of the upload zip (e.g. with a `.modignore`).
-- Translations in the mod itself: no French at all; the German modDesc description is out of date (it has untranslated English lines for 2.1.4.0/2.1.5.0 and misses 2.8.1.0), and the shop function text and the "Turn on/off header" texts are English only.
+- Brand: the store item is sold under MacDon (`<brand>MACDON</brand>`, the MacDon Pack it needs). The model itself still carries PropaineX lettering (the shape `PropaineX rear brand` in `px150xlWindrower.i3d`), against ModHub's "no modder references" rule; decide whether it can stay or has to come off the model before uploading.
+- Base-game files: the repository keeps a working copy of the John Deere HD50F header (`headerHD50F.xml`, `headerHD50F.i3d` and `.i3d.shapes`, `store_headerHD50F.dds`, the `headerHD50F*.dds` and `beltXArray.dds` in the root, and `textures/johnDeere/`). The build already leaves them out (`.modignore`) and the model loads those textures from the game's `$data`, so upload the zip the build makes, never a zip of the whole repository.
+- Translations in the mod itself: no French at all, and the shop function text and the "Turn on/off header" texts are English only. The German description and changelog are complete (since 2.9.1.1).

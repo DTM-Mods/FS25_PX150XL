@@ -30,8 +30,8 @@
 A 15.2 m windrower header for the MacDon M1240, by PropaineX. **Requires the MacDon Pack.**
 
 - 15.2 m working width, 2.45 t
-- **25% more yield on alfalfa, clover and field grass, and on every crop whose combine leaves no straw on the map** (for example soybean, canola, sorghum); crops that leave straw keep the map's normal amount. Alfalfa and clover can only be cut on maps that let a windrower cut them (for example NF Marsch).
-- Sits low when lowered (0.30 m) for a clean cut. When you attach it standing still, it is fitted to the ground once so the rear sits just above it.
+- **25% more yield on alfalfa, clover and field grass, and 10% more on every other crop whose combine leaves no straw on the map** (for example soybean, canola, sorghum); crops that leave straw keep the map's normal amount. Alfalfa and clover can only be cut on maps that let a windrower cut them (for example NF Marsch).
+- Sits low when lowered (0.30 m) for a clean cut. After you attach it, it is fitted to the ground once, the first time the windrower is at 1 km/h or less from 0.75 s after attaching, so the rear sits just above it.
 - Shop color option ($250): the end-cap stickers and the mounting bracket in any color. Default MacDon Red; PropaineX orange is in the list too.
 
 <p align="center">
@@ -53,13 +53,13 @@ MIT, see [LICENSE](LICENSE). Anything here that comes from Farming Simulator 25 
 
 Farming Simulator 25 windrower project by PropaineX, for the MacDon M1240. Requires the MacDon Pack.
 
-Current version: **2.9.0.0** (the version is in `modDesc.xml`; the notes below are the history of earlier versions). Working width: 15.2 m. Mass: 2.45 t.
+Current version: **2.9.1.1** (the version is in `modDesc.xml`; the notes below are the history of earlier versions). Working width: 15.2 m. Mass: 2.45 t.
 
 2.5.2.0 corrected the base Vehicle.lua source path and binds multiplayer clearance updates to the current attachment. Offline network lifecycle, native-function and numerical tests pass; live multiplayer remains unverified. Built to Local_testing/FS25_PX150XL.zip only; all 10 runtime entries verified against source, ZIP CRC/layout passed, and all 13 non-GUI TestRunner modules passed (2 GUI modules skipped).
 
 The lowered attachment height is set to **0.30 m**, with a **10 degree lower rotation offset**. The user confirmed this height works in game. The offset is not a measured angle relative to the ground.
 
-This header includes a fixed **25% yield bonus on alfalfa, clover and field grass only** (alfalfa/clover only since 2.7.5.0, 15% since 2.7.6.0, field grass added and 25% since 2.8.2.0), applied to its own copies of those crops' conversion records; every other crop keeps the map's factor. Field grass gets the bonus on top of its grain-row amount. Alfalfa and clover are only cut on maps that add them to the COMBINE_MOWER converter (for example NF Marsch). Other implements retain their existing factors. The bonus has passed Lua isolation and calculation tests; in-game yield testing is pending.
+This header includes a fixed **25% yield bonus on alfalfa, clover and field grass** (alfalfa/clover only since 2.7.5.0, 15% since 2.7.6.0, field grass added and 25% since 2.8.2.0) and a **10% bonus on every other crop whose combine leaves no straw on the map** (25% in 2.9.0.0, 10% since 2.9.1.0), applied to its own copies of those crops' conversion records; every crop that leaves straw keeps the map's factor. Field grass gets the bonus on top of its grain-row amount. Alfalfa and clover are only cut on maps that add them to the COMBINE_MOWER converter (for example NF Marsch). Other implements retain their existing factors. The bonus has passed Lua isolation and calculation tests; in-game yield testing is pending.
 
 ### Files
 
@@ -73,13 +73,17 @@ This header includes a fixed **25% yield bonus on alfalfa, clover and field gras
 
 Run `python source/mechanical/package_local.py` to build `FS25_PX150XL.zip` in the sibling profile's `Local_testing` folder. The script collects runtime dependencies and verifies archive integrity and each file against the source. It excludes development files from the ZIP.
 
-This repository includes development materials; do not ZIP the entire repository for installation. Referenced base-game files are provided by the game installation.
+The release zip is built by CI (`.github/workflows/build.yml`) and leaves out the files listed in `.modignore`. This repository includes development materials; do not ZIP the entire repository for installation. Referenced base-game files are provided by the game installation.
+
+### Tests
+
+What the mod must do is in `docs/specs/` (numbered requirements). Run the offline tests with `python tests/run_all.py`; they name the requirement IDs they check. The old development tests in `source/validation/` are history; `tests/` replaces them.
 
 Accessories and trim (2.4.0.0): one $250 shop color option uses the full native palette to change both end-cap stickers and the custom MacDon mounting bracket, sockets and upper hitch together; pins and keeper clips stay metallic steel. Default native MacDon Red; PropaineX orange remains selectable. Black model-number stripes, lettering, reel discs and other header materials stay fixed. TestRunner and compiled-model material isolation checks passed; shop interaction not yet tested in game.
 
 Workflow terminology: "build it" approves and integrates changes into the working source/model used for future previews and edits. "Zip it" separately requests packaging. Current visual baseline: `previews/macdon_red_default_v1/macdon_red_default_preview.blend` (native MacDon red trim, corrected right-hand lettering, fixed steel pins and black reel discs); runtime source is authoritative for mechanics and shop configuration.
 
-Lowered clearance (2.5.0.0): the existing 0.30 m / 10-degree configuration remains the reference for the front cutting height. A server-side fit adjusts native lift and pitch together for a 5 cm lowest rear-socket target on the attachment terrain, using temporary copies of the current carrier joint geometry. This runs once after stationary attachment, retains the original setup if no bounded solution exists, and does not continuously track changing terrain. Numerical/lifecycle tests and GIANTS TestRunner pass; physical M1240 behavior and actual clearance still require in-game testing.
+Lowered clearance (2.5.0.0): the existing 0.30 m / 10-degree configuration remains the reference for the front cutting height. A server-side fit adjusts native lift and pitch together for a 5 cm lowest rear-socket target on the attachment terrain, using temporary copies of the current carrier joint geometry. This runs once per attachment, the first time the windrower is at 1 km/h or less from 750 ms after attaching (it need not be standing still when attached), retains the original setup if no bounded solution exists, and does not continuously track changing terrain. Numerical/lifecycle tests and GIANTS TestRunner pass; physical M1240 behavior and actual clearance still require in-game testing.
 
 Local testing ZIP: 2.5.1.0, 10 runtime files. Includes 2,450 kg mass, showroom placement/stability correction, centered right-end lettering and native MacDon Red default/palette entry. GIANTS TestRunner passes all modules, including EditorCheck and ShaderCheckEditor. ZIP CRC and every entry SHA-256 match source. Physical lowered-clearance and showroom behavior still require in-game verification.
 

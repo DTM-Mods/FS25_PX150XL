@@ -218,6 +218,18 @@ def test_description():
         check(text.strip().split("\n\n")[-1].startswith("Changelog"), "MOD-230 %s changelog is at the end" % lang)
     notes = re.findall(r"^## ([\d.]+)", read("PATCH_NOTES.md"), re.M)
     check(notes and notes[0] == version, "MOD-230 PATCH_NOTES.md starts with the current version")
+    log_en, log_de = changelog(d_en), changelog(d_de)
+    check(len(log_en) >= 30,"MOD-231 the English changelog has its entries (%d)" % len(log_en))
+    check(sorted(log_de) == sorted(log_en), "MOD-231 the German changelog has the same versions as the English one "
+                                            "(missing: %s)" % sorted(set(log_en) - set(log_de)))
+    copied = [v for v in log_en if log_de.get(v) == log_en[v]]
+    check(not copied, "MOD-231 no German changelog entry is the English text (%s)" % copied)
+
+
+def changelog(text):
+    """{version: entry text} of a description's changelog."""
+    parts = re.split(r"^Changelog ([\d.]+):\n", text, flags=re.M)
+    return {parts[i]: parts[i + 1].strip() for i in range(1, len(parts), 2)}
 
 
 def test_no_modder_names():
@@ -252,10 +264,48 @@ def test_docs():
           "MOD-300 README's $250 is the color option's price")
     check("Default MacDon Red" in readme and red is not None and red.get("isDefault") == "true",
           "MOD-300 README's default MacDon Red is the default color")
-    notes = read("PATCH_NOTES.md").split("\n## ")[1]
-    check("lowered to 10%" in notes and "stay at 25%" in notes, "MOD-310 the newest patch notes say 10% and 25%")
+    no_straw = "10% more on every other crop whose combine leaves no straw on the map"
+    check(no_straw in readme, "MOD-301 the README feature list gives crops that leave no straw 10%")
+    check("a **10% bonus on every other crop whose combine leaves no straw on the map**" in readme,
+          "MOD-301 the README developer notes give crops that leave no straw 10%")
+    bonus = [re.findall(r"(\d+)%", readme[readme.rfind("\n", 0, m.start()):m.start()])[-1:]
+             for m in re.finditer("leaves no straw", readme)]
+    check(len(bonus) == 2 and all(b == ["10"] for b in bonus),
+          "MOD-301 every README line on crops that leave no straw gives them 10%% (%s)" % bonus)
+    check("the first time the windrower is at 1 km/h or less from 0.75 s after attaching" in readme
+          and "the first time the windrower is at 1 km/h or less from 750 ms after attaching" in readme,
+          "MOD-302 README describes when the ground fit runs, in the feature list and the developer notes")
+    check(re.search(r"attach it standing still|stationary attachment", readme) is None,
+          "MOD-302 README doesn't say the header has to be attached standing still")
+    lc = read("scripts/PX150LoweredClearance.lua")
+    check("if data.elapsed<750 or data.carrier:getLastSpeed()>1 then return end" in lc,
+          "MOD-302 README's 0.75 s and 1 km/h are the script's fit condition")
+    current = re.findall(r"Current version: \*\*([\d.]+)\*\*", readme)
+    check(current == [MD.findtext("version")], "MOD-303 README's current version is modDesc's (%s)" % current)
+    notes = read("PATCH_NOTES.md").split("\n## 2.9.1.0\n")[1].split("\n## ")[0]
+    check("lowered to 10%" in notes and "stay at 25%" in notes, "MOD-310 the 2.9.1.0 patch notes say 10% and 25%")
     check(re.search(r"^PX150YieldBonus\.NO_SWATH_FACTOR = 1\.10$", yb, re.M) is not None,
           "MOD-310 the patch notes' 10% is the script's NO_SWATH_FACTOR 1.10")
+
+
+def test_modhub():
+    hub = read("modhub/README.md")
+    m = re.search(r"^\| Version \| `(\d+)` `(\d+)` `(\d+)` `(\d+)` \|$", hub, re.M)
+    check(m is not None and ".".join(m.groups()) == MD.findtext("version"),
+          "MOD-320 modhub/README.md gives modDesc's version")
+    notes = hub.split("## Before uploading")[1]
+    check("sold under MacDon" in notes and STORE.findtext("brand") == "MACDON",
+          "MOD-320 the upload notes give the store brand MacDon")
+    check("PropaineX rear brand" in notes and I3D_BY_NAME.get("PropaineX rear brand") is not None,
+          "MOD-320 the upload notes name the PropaineX lettering still on the model")
+    check("The build already leaves them out (`.modignore`)" in notes and not shipped("headerHD50F.xml"),
+          "MOD-320 the upload notes say the build leaves out the HD50F copies")
+    texts = l10n()
+    check("no French at all" in notes and "English only" in notes
+          and set(texts["px150_turnOn"]) == {"en"} and set(texts["px150_functionWindrower"]) == {"en"},
+          "MOD-320 the upload notes name the missing French and the English-only texts")
+    check("German description and changelog are complete" in notes and "out of date" not in notes,
+          "MOD-320 the upload notes no longer call the German changelog out of date")
 
 
 def test_zip():
@@ -522,8 +572,31 @@ def test_reel():
                      ("canolaKnifesRight01", "0.5", "1.0", "0 0 -0.058", "0 0 0"),
                      ("canolaKnifesRight02", "0.0", "0.5", "0 0 0", "0 0 0.085"),
                      ("canolaKnifesRight02", "0.5", "1.0", "0 0 0.058", "0 0 0")],
-          "VEH-320 the four canola knives move 0.085 m out and back (right ones return from 0.058 m)")
+          "VEH-320 the canola knife parts are the base game HD50F's (right return parts list 0.058 m)")
     check(len(ka.findall("part")) == len(knives) + len(canola), "VEH-320 the knife animation moves only the knives")
+    check(ka.get("isKeyframe") == "true", "VEH-320 the knife animation is a keyframe animation")
+    keys = keyframe_translations(ka)
+    for node, out in (("canolaKnifesLeft01", -0.085), ("canolaKnifesLeft02", 0.085),
+                      ("canolaKnifesRight01", -0.085), ("canolaKnifesRight02", 0.085)):
+        check(keys[node] == [(0, 0.0), (500, out), (1000, 0.0)],
+              "VEH-320 %s moves 0.085 m out and back with no jump (keys %s)" % (node, keys[node]))
+
+
+def keyframe_translations(animation):
+    """The z translation keys the game builds per node for an isKeyframe animation, as
+    AnimatedVehicle:loadStaticAnimationPart does: a part's start key is only added when the node's curve is empty
+    (maxTime 0) or doesn't already end at that time; its end key the same way."""
+    curves = {}
+    for p in animation.findall("part"):
+        curve = curves.setdefault(p.get("node"), [])
+        for t, v in ((p.get("startTime"), p.get("startTrans")), (p.get("endTime"), p.get("endTrans"))):
+            if t is None:
+                continue
+            ms = int(round(float(t) * 1000))
+            max_time = curve[-1][0] if curve else 0
+            if max_time == 0 or max_time != ms:
+                curve.append((ms, round(float(v.split()[2]), 4)))
+    return curves
 
 
 def test_reel_linkage():

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <modDesc descVersion="116">
     <author>DTM Mods, PropaineX</author>
-    <version>2.9.1.0</version>
+    <version>2.9.1.1</version>
     <title>
         <en>PX150 XL Windrower Pro Edition</en>
         <de>PX150 XL Schwadschneidwerk Pro Edition</de>
@@ -16,6 +16,9 @@ Working speed: 10 kph
 PX150 XL Windrower Pro Edition: a 15.2 m grain windrower header for the MacDon M1240.
 Cuts every crop the map lists for grain headers. Crops with a map swath are laid as swaths; rye and triticale get their own swaths colored like their grain; other grain header crops are laid as a grain row. Pick up with the MacDon PW8.
 Requires the MacDon Pack (DLC).
+
+Changelog 2.9.1.1:
+- The German changelog is complete: the missing entries were added and the last English lines translated.
 
 Changelog 2.9.1.0:
 - Yield bonus on crops whose combine leaves no straw lowered to 10%. Alfalfa, clover and field grass stay at 25%.
@@ -127,6 +130,9 @@ PX150 XL Schwadschneidwerk Pro Edition: ein 15,2 m Getreideschneidwerk fuer den 
 Schneidet alle Fruechte, die die Karte fuer Getreideschneidwerke vorsieht. Fruechte mit Kartenschwad werden als Schwad abgelegt, Roggen und Triticale als eigene Schwade in Kornfarbe, andere als Kornreihe. Aufnahme mit dem MacDon PW8.
 Benoetigt das MacDon Pack (DLC).
 
+Changelog 2.9.1.1:
+- Das deutsche Änderungsprotokoll ist vollständig: Fehlende Einträge wurden ergänzt und die letzten englischen Zeilen übersetzt.
+
 Changelog 2.9.1.0:
 - Ertragsbonus auf Fruechte, bei denen der Maehdrescher kein Stroh ablegt, auf 10% gesenkt. Luzerne, Klee und Feldgras bleiben bei 25%.
 
@@ -151,6 +157,9 @@ Changelog 2.8.2.1:
 
 Changelog 2.8.2.0:
 - Ertragsbonus auf 25% erhoeht, gilt jetzt auch fuer Feldgras (Luzerne, Klee und Feldgras).
+
+Changelog 2.8.1.0:
+- Behoben: Als Kornreihe abgelegte Früchte (Feldgras, Linsen, Erbsen, Bohnen, Sorghum und andere) wurden mit Strohvolumen abgelegt, was 2- bis 8-mal zu viel Korn und große Haufen beim Anhalten ergab. Sie entsprechen jetzt dem Kornertrag der Frucht.
 
 Changelog 2.7.6.0:
 - Ertragsbonus fuer Luzerne und Klee auf 15% erhoeht.
@@ -182,6 +191,12 @@ Changelog 2.5.2.0:
 - Pfad zur Vehicle.lua des Basisspiels korrigiert.
 - Abstandsanpassungen gelten nur fuer den aktuellen Anbau; veraltete Mehrspieler-Nachrichten werden ignoriert.
 
+Changelog 2.5.1.0:
+- Gewicht auf 2.450 kg gesenkt.
+- Platzierung auf dem Ausstellungsboden und Physikstabilität im Shop behoben.
+- Rechter Modellschriftzug im schwarzen Streifen zentriert.
+- Original MacDon Rot zu Zubehör und Zierleisten hinzugefügt und als Standard gesetzt.
+
 Changelog 2.5.0.0:
 - Bolzen bleiben metallisch; Aufnahmen und oberer Anbaupunkt folgen der Zubehoerfarbe.
 - Abgesenkte Stellung mit 5 cm Abstand unter den hinteren Aufnahmen bei unveraenderter vorderer Schnitthoehe.
@@ -199,10 +214,10 @@ Changelog 2.2.0.0:
 - Integrierter Schwadertragsbonus von 10% fuer dieses Schneidwerk.
 
 Changelog 2.1.5.0:
-- Raised lowered attachment height to 0.30 m; pitch unchanged.
+- Abgesenkte Anbauhöhe auf 0,30 m angehoben; Neigung unverändert.
 
 Changelog 2.1.4.0:
-- Lowered attachment height set to 0.25 m for testing; pitch unchanged.
+- Abgesenkte Anbauhöhe zum Testen auf 0,25 m gesetzt; Neigung unverändert.
 
 Changelog 2.1.3.0:
 - Abgesenktes Schneidwerk vorne um 10 Grad angehoben, Schnitthoehe abgesenkt.

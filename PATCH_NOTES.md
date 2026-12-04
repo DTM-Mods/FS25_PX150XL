@@ -1,5 +1,9 @@
 # Patch notes
 
+## 2.9.1.1
+
+- The German changelog is complete: the missing entries were added and the last English lines translated.
+
 ## 2.9.1.0
 
 - Yield bonus on crops whose combine leaves no straw lowered to 10%. Alfalfa, clover and field grass stay at 25%.

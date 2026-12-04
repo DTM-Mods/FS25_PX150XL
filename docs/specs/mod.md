@@ -42,16 +42,27 @@ types and four small specializations.
   picked up with the MacDon PW8, and that it requires the MacDon Pack (DLC).
 - **MOD-230** Both descriptions end with the changelog, newest version first; the first entry is the current
   version in modDesc.xml, and PATCH_NOTES.md starts with the same version.
+- **MOD-231** The German changelog has an entry for every version the English one has, and each German entry is
+  written in German (none is a copy of the English text).
 - **MOD-240** No modder name (PropaineX, Fennell) appears in the title, the descriptions, the l10n texts or the
   texts of the vehicle XML; the author field is the only place.
 
 ## Docs
 - **MOD-300** These figures in README.md match the mod: 15.2 m working width (STORE-040), 2.45 t (VEH-030), 25% more
   yield on alfalfa, clover and field grass (YIELD-010), lowered at 0.30 m (VEH-110), the color option at $250 with
-  MacDon Red as the default (CFG-010, CFG-020). The README's claim of 25% also on crops whose combine leaves no
-  straw is out of date: since 2.9.1.0 the mod gives those 10% (YIELD-011, MOD-310).
-- **MOD-310** The newest PATCH_NOTES.md entry matches the yield bonus: 10% on crops whose combine leaves no straw,
-  25% on alfalfa, clover and field grass (YIELD-010, YIELD-011).
+  MacDon Red as the default (CFG-010, CFG-020).
+- **MOD-301** README.md gives crops whose combine leaves no straw 10% more yield (YIELD-011), in the feature list
+  and in the developer notes; it never promises them 25%.
+- **MOD-302** README.md describes the ground fit the way it runs (CLEAR-030): once per attachment, the first time
+  the windrower is at 1 km/h or less from 0.75 s after attaching; it doesn't say the header has to be attached
+  standing still.
+- **MOD-303** The version README.md's developer notes call current is the version in modDesc.xml.
+- **MOD-310** The PATCH_NOTES.md entry for 2.9.1.0, the last change to the yield bonus, matches it: 10% on crops
+  whose combine leaves no straw, 25% on alfalfa, clover and field grass (YIELD-010, YIELD-011).
+- **MOD-320** modhub/README.md (the ModHub upload form) gives the version in modDesc.xml, and its notes before
+  uploading match the mod: the store brand is MacDon (STORE-010), the build already leaves out the base-game HD50F
+  copies (MOD-410), and the open points are the PropaineX lettering on the model, the missing French texts and the
+  English-only function and turn on and off texts (MOD-100).
 
 ## The zip
 - **MOD-400** The build's zip is `FS25_PX150XL.zip`, the repository's name (build.yml sets no other `zip-name`), the
