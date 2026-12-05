@@ -11,7 +11,7 @@ What to enter in the GIANTS ModHub upload form for this mod. Each text box below
 | Title English | PX150 XL Windrower Pro Edition |
 | Title German | PX150 XL Schwadschneidwerk Pro Edition |
 | Title French | PX150 XL Coupe andaineuse Pro Edition |
-| Version | `2` `9` `1` `1` |
+| Version | `2` `9` `1` `2` |
 | Author | DTM Mods, PropaineX |
 | Manufacturer | MacDon |
 | Category 1 | Combine Harvesting > Special Headers |
