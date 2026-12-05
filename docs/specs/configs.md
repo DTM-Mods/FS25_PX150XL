@@ -15,8 +15,8 @@ choice and every player in multiplayer sees the same.
 
 ## Painted parts
 - **CFG-100** In `px150xlWindrower.i3d` the parts in that color share the material `PX150XL_endCapSticker_mat`: the
-  two end-cap stickers, the square steel crossbar and the mounting bracket's hitch plates, arms, caps, cheeks, floors
-  and posts (17 shapes in all).
+  two end-cap stickers, the square steel crossbar and the mounting bracket's hitch plates, arms, caps, cheeks, floors,
+  posts and the welds joining each arm to its post (19 shapes in all).
 - **CFG-110** The hitch pin and its head, the two mount bolts and the two keeper clips use the steel material
   `PX150XL_fixed_steel_pins` (color `0.55 0.55 0.56`), and the model lettering on both sides and the rear brand
   lettering use `PX150XL_lettering_white`; no other shape uses the configurable material.

@@ -410,11 +410,12 @@ def test_configs():
             by_mat.setdefault(MATERIALS[mid].get("name"), []).append(n.get("name"))
     painted = sorted(by_mat.get("PX150XL_endCapSticker_mat", []))
     bracket = ["hitchPlate0", "hitchPlate1"] + ["mount%s%s" % (p, s) for p in ("Arm", "Cap", "Cheek0", "Cheek1",
-                                                                          "Floor", "Post") for s in ("Left", "Right")]
+                                                                          "Floor", "Post", "Weld")
+                                                    for s in ("Left", "Right")]
     check(painted == sorted(["PX150XL_endCapSticker_left", "PX150XL_endCapSticker_right",
                              "PX150XL_square_steel_crossbar"] + bracket),
           "CFG-100 the stickers, the crossbar and the bracket share PX150XL_endCapSticker_mat (%s)" % painted)
-    check(len(painted) == 17, "CFG-100 17 painted shapes")
+    check(len(painted) == 19, "CFG-100 19 painted shapes")
     steel = sorted(by_mat.get("PX150XL_fixed_steel_pins", []))
     check(steel == sorted(["hitchPin", "hitchPinHead", "mountBoltLeft", "mountBoltRight", "mountKeeperLeft",
                            "mountKeeperRight"]), "CFG-110 pins, bolts and keeper clips are steel (%s)" % steel)

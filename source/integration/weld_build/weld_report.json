@@ -1,0 +1,90 @@
+{
+  "mountPostLeft": {
+    "vertices": 96,
+    "triangles": 108,
+    "min": [
+      1.194,
+      -0.344,
+      -1.29
+    ],
+    "max": [
+      1.354,
+      1.3,
+      -1.15
+    ],
+    "oldShapeId": "85"
+  },
+  "mountArmLeft": {
+    "vertices": 77,
+    "triangles": 79,
+    "min": [
+      1.194,
+      -0.3367,
+      -1.15
+    ],
+    "max": [
+      1.354,
+      0.2189,
+      -0.15
+    ],
+    "oldShapeId": "71"
+  },
+  "mountWeldLeft": {
+    "vertices": 4248,
+    "triangles": 7080,
+    "min": [
+      1.187,
+      -0.3437,
+      -1.1504
+    ],
+    "max": [
+      1.361,
+      0.048,
+      -1.143
+    ]
+  },
+  "mountPostRight": {
+    "vertices": 96,
+    "triangles": 108,
+    "min": [
+      -1.354,
+      -0.344,
+      -1.29
+    ],
+    "max": [
+      -1.194,
+      1.3,
+      -1.15
+    ],
+    "oldShapeId": "86"
+  },
+  "mountArmRight": {
+    "vertices": 77,
+    "triangles": 79,
+    "min": [
+      -1.354,
+      -0.3367,
+      -1.15
+    ],
+    "max": [
+      -1.194,
+      0.2189,
+      -0.15
+    ],
+    "oldShapeId": "72"
+  },
+  "mountWeldRight": {
+    "vertices": 4248,
+    "triangles": 7080,
+    "min": [
+      -1.361,
+      -0.3437,
+      -1.1504
+    ],
+    "max": [
+      -1.187,
+      0.048,
+      -1.143
+    ]
+  }
+}
